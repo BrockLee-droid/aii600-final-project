@@ -8,7 +8,7 @@ Follow the [final project lab](https://vsokolov.org/labs/final-project-lab.html)
 
 Name: Kyle Wong(Solo) BrockLee-droid
 
-I used Claude and Muse to brainstorm possible topics that could relate to me as well as data checks and drafting the proposal. I then reviewed and edited them myself. 
+I used Claude and Muse to brainstorm possible topics that could relate to me as well as data checks and drafting the proposal. I then reviewed and edited them myself. Claude wrote and tested most of the notebook code, the decision log entries, and the slides. I then reviewed and ran everything myself and can explain what is being done. 
 
 ## Fork
 

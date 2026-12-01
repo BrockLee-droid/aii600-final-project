@@ -1,5 +1,6 @@
 ---
-title: "Project title"
+title: "How big should your 3rd squat attempt be?"
+subtitle: "Kyle Wong · AII 600 · raw lifters, OpenPowerlifting data"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +12,31 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+After a successful 2nd squat attempt, **go up about 10%** if your day is going well: you made your opener, and your 2nd wasn't heavier than your previous best.
+
+If you missed your opener, or your 2nd was already past your previous best, **play it safe and go up about 4%**. Any bigger jump drops your chance of making it below 70%.
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+Take a typical lifter whose 2nd attempt was 170 kg:
+
+| Jump | Chance of making it | Kilos you can expect to add |
+|---|---|---|
+| 5% (8.5 kg) | 73% | 6.2 |
+| 10% (17 kg) | 69% | 11.8 |
+
+Doubling the jump only costs about 4 points of chance, but it doubles what you stand to gain. Tested on 65,433 attempts from 2025–2026 meets the model never saw, its predictions landed closer to what actually happened than a one-size-fits-all guess: off by 4.04 kg on average, against 4.14 kg.
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+At a 10% jump, a typical lifter **misses about 31% of the time**, compared with 27% at 5%.
+
+If you missed your opener, that goes up to **41%**. If you also went past your previous best on your 2nd, it's **47%**.
+
+Lifters who take big jumps are often the ones who already knew they had it, so the real risk at 10% is probably a bit higher than the model shows.
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+Say you only want to take a jump you have at least a 70% chance of making. A one-size-fits-all guess can never clear you for more than 4%. The model clears 62% of lifters for a bigger jump, worth about **3.5 more kilos per attempt** by its own estimates.
+
+The next step is a better way to measure how hard your 2nd attempt felt. That's what's stopping the rule from advising on jumps under 4% or over 10%.

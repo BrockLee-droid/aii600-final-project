@@ -50,3 +50,31 @@ This file is the history of the project. Append an entry when a choice changes t
 - Why. The decision is in kilograms, so the score is too. The fixed 5% jump is a rule for choosing an action, not a prediction, so it cannot be scored against outcomes the same way. Results on 65,433 held-out attempts: baseline RMSE 4.874 kg, MAE 4.143 kg, Brier 0.2089; model RMSE 4.827 kg, MAE 4.039 kg, Brier 0.2056. The model is closer by about 0.10 kg per attempt on MAE.
 - Alternative. Accuracy or log loss alone. Rejected because neither is in the units of the decision.
 - Revisit. If the gap between model and baseline is within noise across other test windows, the inputs carry too little information and the decision rule should fall back to the baseline.
+
+## 2026-12-01: Simulation check with its own seed
+
+- Decision. Draw fake outcomes from the fitted model for every training row, refit, and compare the coefficients and the make rate by jump size with the real data. The draws use seed 601, separate from the bootstrap's 600.
+- Why. If the fitting code works, the refit should give back the coefficients it was simulated from. It does to within a few hundredths for jump, room left, opener, sex and bodyweight. The 1st-to-2nd jump comes back loosely (−0.17 against −0.02), so its coefficient is not read as meaningful. Simulated make rates match the real ones within half a point up to 15% jumps; above 15% the model predicts 59.5% against a real 57.8%.
+- Alternative. Skip the simulation and rely on the held-out score. Rejected: a held-out score cannot tell a coding error from a real effect.
+- Revisit. If a later model change makes a coefficient come back far from its simulated value, the fitting is unreliable for that input.
+
+## 2026-12-01: Decision rule, expected kilograms over jumps of 4% to 10%
+
+- Decision. For each lifter, try jumps from 4% to 10% in steps of 0.5% and take the one with the largest P(make) × jump × second attempt. The baseline action is a fixed 5% jump.
+- Why. A missed third adds 0 kg and a made one adds the jump, so expected kilograms is the loss the lifter cares about, and the instructor kept it (issue #1). The search stops at 10% because 95% of model rows jumped 10.3% or less, the lifters who jump more are mostly the ones who knew they had it, and the simulation shows the model is too optimistic above 15%. Result: the rule picks 10% for every held-out lifter. By the model's own probabilities that is 11.45 kg expected against 6.00 kg for 5%, with a 33.0% chance of missing against 29.6%. Within 4–10% the chance drops only a few points while the kilograms on offer double.
+- Alternative. Search up to 15%: the rule then picks 15% for everyone, deep in the region where the model is extrapolating. No cap at all: same problem, worse.
+- Revisit. If a better stand-in for a hard second attempt makes the chance fall faster with the jump, the rule will stop at a jump below the cap, and the cap can go.
+
+## 2026-12-01: Sensitivity by a target chance of making the lift, not by a miss cost
+
+- Decision. Show how the action changes with a target chance: take the largest jump whose predicted chance is at least 65%, 70% or 75%, for a typical lifter as room left (2nd at 90%, 100%, 110% of the earlier best) and the opener result change.
+- Why. A flat cost for missing changes nothing in practice: for a typical lifter with a 170 kg second attempt, a miss would have to cost 171 kg, more than the squat itself, before 5% beats 10%. The target chance does move the action, because the lifter's day moves the chance far more than the jump does: about 4 points from a 4% to a 10% jump, about 20 points across room left and the opener result.
+- Alternative. A miss cost of X kg with a table over X. Rejected after testing: every X up to 40 kg gives the same 10% answer for at least 99% of lifters.
+- Revisit. If lifters or coaches can name what a miss costs them in the rest of the meet, put that cost into the loss directly.
+
+## 2026-12-01: Report RMSE beside MAE when comparing subgroups
+
+- Decision. The subgroup comparison (by test year, jump size and opener result) shows RMSE in kg next to MAE in kg.
+- Why. For lifters who missed their opener, the model's average prediction matches what happened (61.2% predicted, 61.4% made), yet it loses on MAE (5.24 kg against 5.12 kg) while winning on RMSE (5.96 kg against 6.12 kg) and on the Brier score. MAE is not a fair score for a probability: when more than half of a group makes the lift, it rewards pushing every prediction up. RMSE, like the Brier score, rewards the honest probability.
+- Alternative. Report MAE only, as in the 18 November checkpoint. Rejected because it would show a loss that comes from the score, not from the model.
+- Revisit. None expected; the overall MAE stays in the scores table for continuity with the earlier entry.
